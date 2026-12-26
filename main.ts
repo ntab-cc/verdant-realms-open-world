@@ -22,6 +22,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Our entry's name, kept beside the output path so a build log always says which
+// game the dossier being assembled belongs to.
+const ENTRY_TITLE = '翠境传说 · Verdant Realms';
+const ENTRY_TAGLINE = 'a small open world of meadows, ruins and quiet quests';
+console.log(`Building the dossier for ${ENTRY_TITLE} — ${ENTRY_TAGLINE}.`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
